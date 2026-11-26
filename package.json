@@ -1,0 +1,44 @@
+{
+  "name": "playwright-typescript-api",
+  "version": "1.0.0",
+  "private": true,
+  "description": "API-only Swagger Petstore v2 automation with Playwright, TypeScript and Zod",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "test": "playwright test",
+    "test:dev": "cross-env TEST_ENV=dev playwright test",
+    "test:staging": "cross-env TEST_ENV=staging playwright test",
+    "test:production": "cross-env TEST_ENV=production playwright test",
+    "test:smoke": "playwright test --project=smoke",
+    "test:crud": "playwright test --project=functional",
+    "test:schema": "playwright test --project=schema",
+    "test:negative": "playwright test --project=negative",
+    "test:list": "playwright test --list",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint . --max-warnings=0",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "report": "npm run allure:open",
+    "allure:generate": "allure generate allure-results --clean -o allure-reports",
+    "allure:open": "allure open allure-reports"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@faker-js/faker": "^10.6.0",
+    "@playwright/test": "^1.65.1",
+    "@types/node": "^26.6.10",
+    "allure-commandline": "^2.46.2",
+    "allure-playwright": "^3.15.0",
+    "cross-env": "^10.1.0",
+    "eslint": "^10.15.0",
+    "prettier": "^3.10.1",
+    "typescript": "^6.0.3",
+    "typescript-eslint": "^8.74.0"
+  },
+  "dependencies": {
+    "dotenv": "^18.0.10",
+    "zod": "^4.6.7"
+  }
+}

@@ -1,0 +1,8 @@
+node_modules
+package-lock.json
+playwright-report
+allure-report
+allure-reports
+allure-results
+test-results
+AGENTS.md
